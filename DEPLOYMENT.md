@@ -1,38 +1,37 @@
 # Deploying SmartJojo Water Monitor to Render
 
 The web app runs in Docker on **Payara Micro** (a lightweight, GlassFish-compatible server).
-Render has no managed MySQL, so the database is hosted separately on **Aiven** (free MySQL plan).
+Render has no free MySQL, so the database is hosted separately on **TiDB Cloud Starter**
+(free, MySQL-compatible, no card needed). TiDB has no stored procedures, so the old
+`sp_CalculateTankHistory` logic now lives in Java (`AnalyticsService.calculateTankHistory`).
 
 ```
-Browser ──► Render (Docker: Payara Micro + ROOT.war) ──TLS──► Aiven MySQL (smartjojo)
+Browser ──► Render (Docker: Payara Micro + ROOT.war) ──TLS──► TiDB Cloud (smartjojo)
 ```
 
 Files involved: `pom.xml` (Maven build), `Dockerfile`, `deploy/start.sh`, `render.yaml`.
 NetBeans/GlassFish still works locally exactly as before.
 
-## 1. Create the database (Aiven, free)
+## 1. Create the database (TiDB Cloud Starter, free)
 
-1. Sign up at https://console.aiven.io → **Create service** → **MySQL** → **Free plan**.
-2. When it is running, copy from the *Overview* tab: **Host**, **Port**, **User** (`avnadmin`), **Password**.
-3. Create the database (PowerShell, using the MySQL client already installed):
-
-   ```powershell
-   & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -h <HOST> -P <PORT> -u avnadmin -p --ssl-mode=REQUIRED -e "CREATE DATABASE smartjojo;"
-   ```
-
-4. Import the data. Use `db-export\smartjojo-cloud.dump.sql` (not the plain dump: the cloud copy
-   has the `DEFINER` removed and lowercase table names in the stored procedure):
+1. Sign up at https://tidbcloud.com → create a **Starter** cluster (free).
+2. Click **Connect** → choose *General* / *MySQL CLI*, then **Generate Password**. Note the
+   **Host**, **Port** (`4000`), **User** (looks like `xxxxxxxx.root`) and **Password**.
+3. Create the database and import the data (PowerShell, from the project folder; it asks for the password):
 
    ```powershell
-   cmd /c "`"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe`" -h <HOST> -P <PORT> -u avnadmin -p --ssl-mode=REQUIRED smartjojo < db-export\smartjojo-cloud.dump.sql"
+   $mysql = "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
+   & $mysql -h <HOST> -P 4000 -u <USER> -p --ssl-mode=REQUIRED -e "CREATE DATABASE smartjojo;"
+   cmd /c "`"$mysql`" --default-character-set=utf8mb4 -h <HOST> -P 4000 -u <USER> -p --ssl-mode=REQUIRED smartjojo < db-export\smartjojo-tidb.dump.sql"
    ```
 
-   To re-export from your local MySQL later:
+   `--default-character-set=utf8mb4` matters: without it the Windows client sends `cp850`, which TiDB rejects.
+
+   To re-export from your local MySQL later (no procedures, so TiDB accepts it):
 
    ```powershell
-   cmd /c "`"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe`" -u root -p --routines --triggers --single-transaction --no-tablespaces --set-gtid-purged=OFF smartjojo > db-export\smartjojo.dump.sql"
+   cmd /c "`"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe`" -u root -p --skip-routines --skip-triggers --single-transaction --no-tablespaces --set-gtid-purged=OFF smartjojo > db-export\smartjojo-tidb.dump.sql"
    ```
-   then remove `DEFINER=...` from `CREATE ... PROCEDURE` and change `INSERT INTO History` to `INSERT INTO history`.
 
 > `db-export/` is git-ignored. It contains real user data — never commit it to the public repo.
 
@@ -45,11 +44,11 @@ NetBeans/GlassFish still works locally exactly as before.
 
    | Variable | Value |
    |---|---|
-   | `DB_HOST` | Aiven host |
-   | `DB_PORT` | Aiven port |
+   | `DB_HOST` | TiDB host |
+   | `DB_PORT` | `4000` |
    | `DB_NAME` | `smartjojo` |
-   | `DB_USER` | `avnadmin` |
-   | `DB_PASSWORD` | Aiven password |
+   | `DB_USER` | TiDB user (`xxxxxxxx.root`) |
+   | `DB_PASSWORD` | TiDB password |
    | `DB_SSL_MODE` | `REQUIRED` (already set) |
    | `BREVO_API_KEY`, `BREVO_FROM_EMAIL` | optional — password-recovery emails; leave empty to just log them |
 
@@ -63,6 +62,7 @@ NetBeans/GlassFish still works locally exactly as before.
   "No data is currently being received" because there are no live readings.
   If the Arduino is ever reconnected, point it at `https://<your-site>/SensorReadingServlet.do`
   (same parameters as before: `tankId`, `type`, `distance`, `quality`, `tdsValue`).
+- **Render's own MySQL is paid** — ignore it; only the web service runs on Render (free).
 - **Table names are lowercase** in the entities (`@Table(name = "users")` etc.). Linux MySQL is
   case-sensitive, unlike MySQL on Windows; keep new tables lowercase.
 - **Logs:** Render dashboard → your service → *Logs*. Look for `Payara Micro ... ready in`.

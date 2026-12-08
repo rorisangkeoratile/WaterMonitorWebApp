@@ -50,9 +50,7 @@ public class AnalyticsService implements AnalyticsServiceLocal {
             result.setRecentReadings(recentReadings);
             result.setSampleCount(sampleCount);
 
-            em.createNativeQuery("CALL sp_CalculateTankHistory(?)")
-                    .setParameter(1, tankId)
-                    .executeUpdate();
+            calculateTankHistory(tank);
 
             History history = findLatestHistory(tankId);
 
@@ -98,9 +96,62 @@ public class AnalyticsService implements AnalyticsServiceLocal {
             result.setPrediction(prediction);
             return result;
         } catch (Exception e) {
-            result.setMessage("Analytics cannot run yet. Make sure the History and Prediction tables and sp_CalculateTankHistory procedure exist.");
+            result.setMessage("Analytics cannot run yet. Make sure the History and Prediction tables exist.");
             return result;
         }
+    }
+
+    /**
+     * Java version of the former sp_CalculateTankHistory stored procedure
+     * (moved into the app so it also runs on databases without stored
+     * procedures, e.g. TiDB Cloud). Uses the last 24 hours of readings.
+     */
+    private void calculateTankHistory(Tank tank) {
+        Long tankId = tank.getId();
+        Date since = new Date(System.currentTimeMillis() - 86400000L);
+
+        Object[] stats = em.createQuery(
+                "SELECT MAX(s.sensorDistance), AVG(s.sensorDistance) FROM Sensor s "
+                + "WHERE s.tank.id = :tankId AND s.sensorDistance IS NOT NULL AND s.readingTime >= :since",
+                Object[].class)
+                .setParameter("tankId", tankId)
+                .setParameter("since", since)
+                .getSingleResult();
+
+        Sensor first = findDayEdgeReading(tankId, since, "ASC");
+        Sensor last = findDayEdgeReading(tankId, since, "DESC");
+
+        double depletion = 0;
+        if (first != null && last != null) {
+            double hoursBetween = ((last.getReadingTime().getTime() - first.getReadingTime().getTime()) / 1000L) / 3600.0;
+            if (hoursBetween > 0) {
+                depletion = (last.getDistance() - first.getDistance()) / hoursBetween;
+            }
+        }
+        if (depletion < 0) {
+            depletion = 0;
+        }
+
+        History history = new History();
+        history.setTank(tank);
+        history.setMaxLevel(stats[0] == null ? null : ((Number) stats[0]).doubleValue());
+        history.setAvgLevel(stats[1] == null ? null : ((Number) stats[1]).doubleValue());
+        history.setHourlyDepletionRate(depletion);
+        history.setCalcDate(new Date());
+        em.persist(history);
+        em.flush();
+    }
+
+    private Sensor findDayEdgeReading(Long tankId, Date since, String direction) {
+        List<Sensor> results = em.createQuery(
+                "SELECT s FROM Sensor s WHERE s.tank.id = :tankId AND s.sensorDistance IS NOT NULL AND s.readingTime >= :since "
+                + "ORDER BY s.readingTime " + direction + ", s.id " + direction,
+                Sensor.class)
+                .setParameter("tankId", tankId)
+                .setParameter("since", since)
+                .setMaxResults(1)
+                .getResultList();
+        return results.isEmpty() ? null : results.get(0);
     }
 
     private History findLatestHistory(Long tankId) {
