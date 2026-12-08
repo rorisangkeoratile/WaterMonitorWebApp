@@ -1,0 +1,17 @@
+SmartJojo / Water Monitor backup notes
+
+This backup contains the NetBeans Java web application project:
+- src/ Java source code and persistence configuration
+- web/ JSP pages, CSS, JavaScript, images, and WEB-INF configuration
+- nbproject/ NetBeans project files
+- build.xml Ant build file
+- dist/WaterMonitorWebAppV1.war deployment package
+- project manuals and ERD files
+
+Arduino code was not found inside this workspace when the backup was created.
+If the Arduino sketch is stored elsewhere, copy its full sketch folder into the
+backup before transferring it to the other laptop. Look for files ending in:
+.ino, .pde, .cpp, or .h.
+
+On the other laptop, extract the ZIP and open the folder in NetBeans. To deploy
+the existing build, use dist/WaterMonitorWebAppV1.war.

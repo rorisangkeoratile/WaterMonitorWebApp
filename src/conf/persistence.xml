@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" 
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+    
+    <!-- Changed to transaction-type JTA -->
+    <persistence-unit name="WaterMonitorWebAppV1PU" transaction-type="JTA">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        
+        <!-- This must match the 'JNDI Name' you created in GlassFish Console -->
+        <jta-data-source>jdbc/smartjojo</jta-data-source>
+
+        <class>za.ac.tut.entities.User</class>
+        <class>za.ac.tut.entities.Admin</class>
+        <class>za.ac.tut.entities.Student</class>
+        <class>za.ac.tut.entities.Technician</class>
+        <class>za.ac.tut.entities.Tank</class>
+        <class>za.ac.tut.entities.Sensor</class>
+        <class>za.ac.tut.entities.WaterLevelSensor</class>
+        <class>za.ac.tut.entities.WaterQualitySensor</class>
+        <class>za.ac.tut.entities.History</class>
+        <class>za.ac.tut.entities.Prediction</class>
+        <class>za.ac.tut.entities.Alert</class>
+        <class>za.ac.tut.entities.Notification</class>
+        <class>za.ac.tut.entities.Maintenance</class>
+        <class>za.ac.tut.entities.Complaint</class>
+
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+        
+        <properties>
+            <property name="eclipselink.ddl-generation" value="none"/>
+            <property name="eclipselink.logging.level" value="WARNING"/>
+        </properties>
+    </persistence-unit>
+</persistence>

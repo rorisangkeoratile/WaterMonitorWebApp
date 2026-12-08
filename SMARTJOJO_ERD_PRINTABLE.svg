@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <style>
+      .bg { fill: #f8fbff; }
+      .title { font: 700 38px Arial, sans-serif; fill: #102a56; letter-spacing: 1px; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #496174; }
+      .entity { fill: #ffffff; stroke-width: 2.4; rx: 8; }
+      .head { stroke-width: 0; }
+      .entity-title { font: 700 18px Arial, sans-serif; fill: #132238; }
+      .field { font: 14px Consolas, monospace; fill: #1c2f42; }
+      .key { font-weight: 700; fill: #0b5cab; }
+      .rel { stroke: #24384f; stroke-width: 2; fill: none; }
+      .rel-dash { stroke: #50627a; stroke-width: 2; fill: none; stroke-dasharray: 8 7; }
+      .label { font: 13px Arial, sans-serif; fill: #253b55; }
+      .card { font: 700 14px Arial, sans-serif; fill: #0b2348; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#24384f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1050"/>
+  <text class="title" x="800" y="52" text-anchor="middle">SMARTJOJO WATER TANK MONITORING ERD</text>
+  <text class="subtitle" x="800" y="80" text-anchor="middle">Corrected printable version based on the current GlassFish / MySQL web application</text>
+
+  <!-- Tank -->
+  <g transform="translate(45 125)">
+    <rect class="entity" x="0" y="0" width="240" height="210" stroke="#d96d32"/>
+    <rect class="head" x="1.5" y="1.5" width="237" height="40" fill="#ffe6d5"/>
+    <text class="entity-title" x="120" y="27" text-anchor="middle">TANK</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field" x="18" y="92">tank_name</text>
+    <text class="field" x="18" y="118">capacity</text>
+    <text class="field" x="18" y="144">location</text>
+    <text class="field" x="18" y="170">available</text>
+  </g>
+
+  <!-- Sensor Reading -->
+  <g transform="translate(365 115)">
+    <rect class="entity" x="0" y="0" width="270" height="245" stroke="#2d6fb7"/>
+    <rect class="head" x="1.5" y="1.5" width="267" height="40" fill="#dcecff"/>
+    <text class="entity-title" x="135" y="27" text-anchor="middle">SENSOR_READING</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK tank_id</text>
+    <text class="field" x="18" y="118">reading_time</text>
+    <text class="field" x="18" y="144">distance</text>
+    <text class="field" x="18" y="170">status</text>
+    <text class="field" x="18" y="196">quality</text>
+    <text class="field" x="18" y="222">tds_value</text>
+  </g>
+
+  <!-- Alert -->
+  <g transform="translate(715 125)">
+    <rect class="entity" x="0" y="0" width="245" height="210" stroke="#c34257"/>
+    <rect class="head" x="1.5" y="1.5" width="242" height="40" fill="#ffe0e5"/>
+    <text class="entity-title" x="122.5" y="27" text-anchor="middle">ALERT</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK sensor_id</text>
+    <text class="field" x="18" y="118">alert_type</text>
+    <text class="field" x="18" y="144">message</text>
+    <text class="field" x="18" y="170">alertDate</text>
+  </g>
+
+  <!-- Notification -->
+  <g transform="translate(1040 125)">
+    <rect class="entity" x="0" y="0" width="250" height="185" stroke="#d29a22"/>
+    <rect class="head" x="1.5" y="1.5" width="247" height="40" fill="#fff0c8"/>
+    <text class="entity-title" x="125" y="27" text-anchor="middle">NOTIFICATION</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK alert_id</text>
+    <text class="field" x="18" y="118">notificationType</text>
+    <text class="field" x="18" y="144">message</text>
+  </g>
+
+  <!-- User Notification -->
+  <g transform="translate(1350 125)">
+    <rect class="entity" x="0" y="0" width="215" height="135" stroke="#7c56b0"/>
+    <rect class="head" x="1.5" y="1.5" width="212" height="40" fill="#eee3ff"/>
+    <text class="entity-title" x="107.5" y="27" text-anchor="middle">USER_NOTIFICATION</text>
+    <text class="field key" x="18" y="66">PK,FK notification_id</text>
+    <text class="field key" x="18" y="92">PK,FK user_id</text>
+  </g>
+
+  <!-- Maintenance -->
+  <g transform="translate(45 475)">
+    <rect class="entity" x="0" y="0" width="270" height="235" stroke="#4f8a52"/>
+    <rect class="head" x="1.5" y="1.5" width="267" height="40" fill="#e1f3df"/>
+    <text class="entity-title" x="135" y="27" text-anchor="middle">MAINTENANCE</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK technician_id_fk</text>
+    <text class="field key" x="18" y="118">FK tank_id_fk</text>
+    <text class="field" x="18" y="144">fault</text>
+    <text class="field" x="18" y="170">service</text>
+    <text class="field" x="18" y="196">service_date</text>
+    <text class="field" x="18" y="222">invoice</text>
+  </g>
+
+  <!-- History -->
+  <g transform="translate(385 475)">
+    <rect class="entity" x="0" y="0" width="275" height="210" stroke="#c34257"/>
+    <rect class="head" x="1.5" y="1.5" width="272" height="40" fill="#ffe0e5"/>
+    <text class="entity-title" x="137.5" y="27" text-anchor="middle">HISTORY</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK tank_id</text>
+    <text class="field" x="18" y="118">max_level</text>
+    <text class="field" x="18" y="144">avg_level</text>
+    <text class="field" x="18" y="170">hourly_depletion_rate</text>
+    <text class="field" x="18" y="196">calc_date</text>
+  </g>
+
+  <!-- Prediction -->
+  <g transform="translate(720 475)">
+    <rect class="entity" x="0" y="0" width="290" height="210" stroke="#c34257"/>
+    <rect class="head" x="1.5" y="1.5" width="287" height="40" fill="#ffe0e5"/>
+    <text class="entity-title" x="145" y="27" text-anchor="middle">PREDICTION</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field key" x="18" y="92">FK tank_id</text>
+    <text class="field" x="18" y="118">predicted_level</text>
+    <text class="field" x="18" y="144">predicted_for_time</text>
+    <text class="field" x="18" y="170">confidence_level</text>
+  </g>
+
+  <!-- Users -->
+  <g transform="translate(1090 430)">
+    <rect class="entity" x="0" y="0" width="280" height="245" stroke="#d29a22"/>
+    <rect class="head" x="1.5" y="1.5" width="277" height="40" fill="#fff0c8"/>
+    <text class="entity-title" x="140" y="27" text-anchor="middle">USERS</text>
+    <text class="field key" x="18" y="66">PK id</text>
+    <text class="field" x="18" y="92">user_type</text>
+    <text class="field" x="18" y="118">fullname</text>
+    <text class="field" x="18" y="144">idno UK</text>
+    <text class="field" x="18" y="170">email UK</text>
+    <text class="field" x="18" y="196">cell_no UK</text>
+    <text class="field" x="18" y="222">password</text>
+  </g>
+
+  <!-- Admin -->
+  <g transform="translate(810 810)">
+    <rect class="entity" x="0" y="0" width="210" height="120" stroke="#7c56b0"/>
+    <rect class="head" x="1.5" y="1.5" width="207" height="40" fill="#eee3ff"/>
+    <text class="entity-title" x="105" y="27" text-anchor="middle">ADMIN</text>
+    <text class="field key" x="18" y="66">PK,FK id</text>
+    <text class="field" x="18" y="92">staff_no UK</text>
+  </g>
+
+  <!-- Student -->
+  <g transform="translate(1070 790)">
+    <rect class="entity" x="0" y="0" width="230" height="155" stroke="#7c56b0"/>
+    <rect class="head" x="1.5" y="1.5" width="227" height="40" fill="#eee3ff"/>
+    <text class="entity-title" x="115" y="27" text-anchor="middle">STUDENT</text>
+    <text class="field key" x="18" y="66">PK,FK id</text>
+    <text class="field" x="18" y="92">student_no UK</text>
+    <text class="field" x="18" y="118">is_enrolled</text>
+    <text class="field" x="18" y="144">enrolled_date</text>
+  </g>
+
+  <!-- Technician -->
+  <g transform="translate(1350 810)">
+    <rect class="entity" x="0" y="0" width="210" height="120" stroke="#7c56b0"/>
+    <rect class="head" x="1.5" y="1.5" width="207" height="40" fill="#eee3ff"/>
+    <text class="entity-title" x="105" y="27" text-anchor="middle">TECHNICIAN</text>
+    <text class="field key" x="18" y="66">PK,FK id</text>
+    <text class="field" x="18" y="92">staff_no UK</text>
+  </g>
+
+  <!-- Relationships -->
+  <path class="rel" d="M285 230 L365 230"/>
+  <text class="card" x="298" y="217">1</text><text class="card" x="345" y="217">N</text>
+  <text class="label" x="315" y="252" text-anchor="middle">has</text>
+
+  <path class="rel" d="M635 230 L715 230"/>
+  <text class="card" x="648" y="217">1</text><text class="card" x="695" y="217">N</text>
+  <text class="label" x="675" y="252" text-anchor="middle">triggers</text>
+
+  <path class="rel" d="M960 230 L1040 230"/>
+  <text class="card" x="973" y="217">1</text><text class="card" x="1018" y="217">0..1</text>
+  <text class="label" x="1000" y="252" text-anchor="middle">generates</text>
+
+  <path class="rel" d="M1290 195 L1350 195"/>
+  <text class="card" x="1302" y="182">1</text><text class="card" x="1330" y="182">N</text>
+  <text class="label" x="1320" y="220" text-anchor="middle">delivered to</text>
+
+  <path class="rel" d="M1370 552 L1457 552 L1457 260"/>
+  <text class="card" x="1382" y="540">1</text><text class="card" x="1470" y="282">N</text>
+  <text class="label" x="1438" y="413" text-anchor="middle">receives</text>
+
+  <path class="rel" d="M165 335 L165 475"/>
+  <text class="card" x="176" y="358">1</text><text class="card" x="176" y="460">N</text>
+  <text class="label" x="108" y="405">maintenance</text>
+
+  <path class="rel" d="M225 335 L522 475"/>
+  <text class="card" x="240" y="353">1</text><text class="card" x="503" y="461">N</text>
+  <text class="label" x="360" y="398" text-anchor="middle">analytics history</text>
+
+  <path class="rel" d="M285 315 L865 475"/>
+  <text class="card" x="300" y="330">1</text><text class="card" x="845" y="462">N</text>
+  <text class="label" x="580" y="384" text-anchor="middle">predictions</text>
+
+  <path class="rel" d="M1455 810 L1455 740 L315 620"/>
+  <text class="card" x="1435" y="795">1</text><text class="card" x="332" y="604">N</text>
+  <text class="label" x="835" y="715" text-anchor="middle">performs</text>
+
+  <path class="rel" d="M1230 675 L1230 760 L915 760 L915 810"/>
+  <path class="rel" d="M1230 675 L1230 790"/>
+  <path class="rel" d="M1230 675 L1230 760 L1455 760 L1455 810"/>
+  <text class="label" x="1248" y="730">is a</text>
+
+  <!-- Legend -->
+  <g transform="translate(45 850)">
+    <rect x="0" y="0" width="520" height="145" rx="8" fill="#ffffff" stroke="#9ab2ca" stroke-width="2"/>
+    <text class="entity-title" x="260" y="30" text-anchor="middle">Legend</text>
+    <text class="field" x="24" y="62"><tspan class="key">PK</tspan> = Primary Key</text>
+    <text class="field" x="24" y="88"><tspan class="key">FK</tspan> = Foreign Key</text>
+    <text class="field" x="24" y="114"><tspan class="key">UK</tspan> = Unique Key</text>
+    <text class="field" x="250" y="62">1 = One</text>
+    <text class="field" x="250" y="88">N = Many</text>
+    <text class="field" x="250" y="114">0..1 = Optional one</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+-- No database change is required for the latest notification-toggle implementation.
+-- Alert email preferences are stored in the existing Notification and user_notification tables.
+--
+-- If you already ran the older migration below, leaving the column in place is harmless.
+-- MySQL / MariaDB:
+-- ALTER TABLE Users ADD COLUMN alert_emails_enabled BOOLEAN DEFAULT FALSE;
+--
+-- Apache Derby alternative:
+-- ALTER TABLE Users ADD COLUMN alert_emails_enabled SMALLINT DEFAULT 0;
