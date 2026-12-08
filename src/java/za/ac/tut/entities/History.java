@@ -14,7 +14,7 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
 @Entity(name = "TankHistory")
-@Table(name = "History")
+@Table(name = "history")
 public class History implements Serializable {
 
     private static final long serialVersionUID = 1L;

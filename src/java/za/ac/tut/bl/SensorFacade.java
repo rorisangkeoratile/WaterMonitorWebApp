@@ -60,7 +60,7 @@ public Sensor findLatestWaterLevelByTank(Long tankId) {
     @Override
     public void createWaterLevelChild(Long sensorId, Double distance, String status) {
         getEntityManager().createNativeQuery(
-                "INSERT INTO WaterLevelSensor (id, distance, status) VALUES (?, ?, ?)")
+                "INSERT INTO waterlevelsensor (id, distance, status) VALUES (?, ?, ?)")
                 .setParameter(1, sensorId)
                 .setParameter(2, distance)
                 .setParameter(3, status)

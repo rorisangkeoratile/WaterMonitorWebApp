@@ -20,7 +20,7 @@ import javax.persistence.Table;
  * @author Kgomotso Lebeloane
  */
 @Entity
-@Table(name = "Technician")
+@Table(name = "technician")
 @PrimaryKeyJoinColumn(name = "id") // Connects to the 'id' in the Users table
 @DiscriminatorValue("Technician")
 public class Technician extends User implements Serializable {

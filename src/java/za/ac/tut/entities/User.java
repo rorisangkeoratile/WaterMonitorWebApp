@@ -26,7 +26,7 @@ import javax.persistence.Table;
  * @author Kgomotso Lebeloane
  */
 @Entity
-@Table(name ="Users")
+@Table(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)//Single_Table is the parent class and child class into one table
 //DiscriminatorType is the datatype of the usertype column
 @DiscriminatorColumn(name="user_type",discriminatorType = DiscriminatorType.STRING)

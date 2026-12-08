@@ -9,6 +9,7 @@ import java.io.Serializable;
 import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  *
@@ -16,6 +17,7 @@ import javax.persistence.Entity;
  */
 
 @Entity
+@Table(name = "admin")
 @DiscriminatorValue("Admin")
 public class Admin extends User implements Serializable {
 

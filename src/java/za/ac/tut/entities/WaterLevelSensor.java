@@ -17,7 +17,7 @@ import javax.persistence.Table;
  * @author Kgomotso Lebeloane
  */
 @Entity
-@Table(name = "WaterLevelSensor")
+@Table(name = "waterlevelsensor")
 @PrimaryKeyJoinColumn(name = "id")
 @DiscriminatorValue("WaterLevelSensor")
 public class WaterLevelSensor extends Sensor implements Serializable {

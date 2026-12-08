@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.Table;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -23,6 +24,7 @@ import javax.persistence.TemporalType;
  * @author Kgomotso Lebeloane
  */
 @Entity
+@Table(name = "alert")
 public class Alert implements Serializable {
 
     private static final long serialVersionUID = 1L;

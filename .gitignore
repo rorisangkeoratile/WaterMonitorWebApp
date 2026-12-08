@@ -1,0 +1,13 @@
+# Browser profiles left over from generating the manual PDF (contain cookies / history)
+.chrome-headless-profile/
+.edge-headless-profile/
+
+# Build output
+build/
+dist/
+target/
+nbproject/private/
+
+# Database exports (contain user data — never commit)
+*.dump.sql
+db-export/
