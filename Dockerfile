@@ -1,5 +1,5 @@
 # ---------- Stage 1: build the WAR with Maven ----------
-FROM maven:3.9-eclipse-temurin-11 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
@@ -8,7 +8,7 @@ COPY web ./web
 RUN mvn -B -q package -DskipTests
 
 # ---------- Stage 2: run it on Payara Micro (Java EE 8, GlassFish-compatible) ----------
-FROM payara/micro:5.2022.5-jdk11
+FROM payara/micro:7.2026.12-jdk25
 
 # MySQL JDBC driver (GlassFish used to provide this from its lib folder)
 ADD --chown=payara:payara \
