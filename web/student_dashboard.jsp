@@ -86,7 +86,7 @@
     <li><a href="ComplaintServlet.do?action=list">Complaints</a></li>
     <li><a href="ManageAccountServlet.do">Manage Account</a></li>
     <li><a href="AlertServlet.do">View Alerts</a></li>
-    <li><a class="logout" href="login.jsp">Logout</a></li>
+    <li><a class="logout" href="LogoutServlet.do">Logout</a></li>
 </ul>
 
     <script src="js/aqua-effects.js"></script>
