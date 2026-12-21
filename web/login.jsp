@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <%
     String selectedRole = (String) request.getAttribute("selectedRole");
+        if (selectedRole == null) {
+                selectedRole = request.getParameter("role");
+                                }
     String studentError = (String) request.getAttribute("studentError");
     String adminError = (String) request.getAttribute("adminError");
     String technicianError = (String) request.getAttribute("technicianError");
 %>
 <html>
-<head>
+<head><link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/aqua-theme.css">
     <title>Water Monitor System</title>
 

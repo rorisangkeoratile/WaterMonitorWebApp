@@ -20,7 +20,7 @@
 %>
 <!DOCTYPE html>
 <html>
-<head>
+<head><link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/aqua-theme.css">
     <title><%= title %></title>
     <style>

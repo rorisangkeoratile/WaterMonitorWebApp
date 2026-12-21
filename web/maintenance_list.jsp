@@ -17,7 +17,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
-<head>
+<head><link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="css/aqua-theme.css">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Maintenance Records</title>
