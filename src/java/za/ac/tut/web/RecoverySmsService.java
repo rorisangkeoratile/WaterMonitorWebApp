@@ -2,7 +2,7 @@ package za.ac.tut.web;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 import java.net.URLEncoder;
 import java.util.Base64;
 
@@ -29,7 +29,7 @@ public class RecoverySmsService {
                 + "&From=" + encode(fromNumber)
                 + "&Body=" + encode(message);
 
-        HttpURLConnection connection = (HttpURLConnection) new URL(endpoint).openConnection();
+        HttpURLConnection connection = (HttpURLConnection) URI.create(endpoint).toURL().openConnection();
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
         String auth = accountSid + ":" + authToken;

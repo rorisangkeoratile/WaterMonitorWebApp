@@ -5,7 +5,6 @@
  */
 package za.ac.tut.entities;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.Column;
@@ -23,7 +22,7 @@ import javax.persistence.Table;
 @Table(name = "technician")
 @PrimaryKeyJoinColumn(name = "id") // Connects to the 'id' in the Users table
 @DiscriminatorValue("Technician")
-public class Technician extends User implements Serializable {
+public class Technician extends User {
 
     private static final long serialVersionUID = 1L;
    // Mapping: Java Variable (technicianId) -> DB Column (staff_no)

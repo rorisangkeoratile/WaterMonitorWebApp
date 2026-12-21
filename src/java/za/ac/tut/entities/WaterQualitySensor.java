@@ -5,7 +5,6 @@
  */
 package za.ac.tut.entities;
 
-import java.io.Serializable;
 import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
@@ -20,7 +19,7 @@ import javax.persistence.Table;
 @Table(name = "waterqualitysensor")
 @PrimaryKeyJoinColumn(name = "id")
 @DiscriminatorValue("CombinedSensorReading")
-public class WaterQualitySensor extends Sensor implements Serializable {
+public class WaterQualitySensor extends Sensor {
 
     private static final long serialVersionUID = 1L;
     @Column(name = "quality")

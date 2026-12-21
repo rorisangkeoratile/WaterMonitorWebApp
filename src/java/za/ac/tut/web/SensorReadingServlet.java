@@ -3,7 +3,6 @@ package za.ac.tut.web;
 import za.ac.tut.bl.SensorFacadeLocal;
 import za.ac.tut.bl.TankFacadeLocal;
 import za.ac.tut.bl.AlertServiceLocal;
-import za.ac.tut.entities.Sensor;
 import za.ac.tut.entities.Tank;
 import za.ac.tut.entities.WaterQualitySensor;
 import java.io.IOException;

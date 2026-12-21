@@ -116,7 +116,7 @@ public class Tank implements Serializable {
 
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
+        // Note: equality is based on the id, so it is only meaningful once the entity has been saved
         if (!(object instanceof Tank)) {
             return false;
         }

@@ -5,7 +5,6 @@
  */
 package za.ac.tut.entities;
 
-import java.io.Serializable;
 import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
@@ -19,7 +18,7 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "admin")
 @DiscriminatorValue("Admin")
-public class Admin extends User implements Serializable {
+public class Admin extends User {
 
     private static final long serialVersionUID = 1L;
     

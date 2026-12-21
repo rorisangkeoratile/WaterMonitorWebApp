@@ -3,7 +3,7 @@ package za.ac.tut.web;
 import java.io.OutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
+import java.net.URI;
 import java.util.Base64;
 
 public class RecoveryEmailService {
@@ -41,7 +41,7 @@ public class RecoveryEmailService {
                 + attachmentJson(attachmentName, attachmentContentType, attachmentContent)
                 + "}";
 
-        HttpURLConnection connection = (HttpURLConnection) new URL("https://api.brevo.com/v3/smtp/email").openConnection();
+        HttpURLConnection connection = (HttpURLConnection) URI.create("https://api.brevo.com/v3/smtp/email").toURL().openConnection();
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
         connection.setConnectTimeout(10000);

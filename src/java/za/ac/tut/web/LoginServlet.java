@@ -6,7 +6,6 @@ import javax.ejb.EJB;
 import javax.ejb.EJBException;
 import javax.persistence.NoResultException;
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -43,7 +42,7 @@ public class LoginServlet extends HttpServlet {
         req.getRequestDispatcher("login.jsp").forward(req, resp);
     }
 
-    private boolean hasCause(Throwable throwable, Class causeType) {
+    private boolean hasCause(Throwable throwable, Class<?> causeType) {
         Throwable current = throwable;
         while (current != null) {
             if (causeType.isInstance(current)) {
